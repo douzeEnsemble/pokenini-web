@@ -6,6 +6,9 @@ when@dev:
     framework:
         profiler:
             only_exceptions: false
+            # The images of the games, several per page, would fill the list of profiles
+            excluded_paths:
+                - '^/(%app.locales_pattern%)/game/(shiny|which-shiny)/[^/]+/rounds/[^/]+/(image$|images/)'
 
 when@test:
     web_profiler:
