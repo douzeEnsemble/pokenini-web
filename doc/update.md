@@ -93,10 +93,6 @@
 | `OAUTH_GOOGLE_CLIENT_SECRET`  | valeur de dev versionnée              | Idem                                                        |
 | `BACK_CAFILE_PATH`            | `./resources/certificates/cacert.pem` | Vérifier que le certificat est à jour en prod               |
 | `BACK_URL`                    | `http://moco.back` (dev)              | URL réelle de pokenini-api en prod                          |
-| `LIST_ADMIN`                  | identifiants dev                      | Vérifier en prod que la liste est à jour                    |
-| `LIST_COLLECTOR`              | identifiants dev                      | Idem                                                        |
-| `LIST_TRAINER`                | identifiants dev                      | Idem                                                        |
-| `REQUIRE_INVITATION`          | `false`                               | Activer en prod si invitations requises                     |
 | `DEMO_USER_ID`                | hash SHA1                             | Vérifier qu'il correspond à un compte valide en prod        |
 
 ## Observations critiques
