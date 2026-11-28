@@ -1,6 +1,6 @@
 {% if albums is empty %}
 <p class="small text-body-secondary mb-0 hub-highlights-empty">
-  {{ 'hub.highlights.album.none'|trans|replace({'<a>': '<a href="'~path('app_trainerindex_index')~'">'})|raw }}
+  {{ 'hub.highlights.album.none'|trans_html({a: {tag: 'a', attr: {href: path('app_trainerindex_index')}}}) }}
 </p>
 {% else %}
 <ul class="list-unstyled d-flex flex-column gap-2 mb-0">

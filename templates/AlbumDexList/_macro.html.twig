@@ -140,9 +140,9 @@
 {% macro none(type) %}
 <div class="alert alert-secondary mt-5" role="alert">
   {% if 'elections' === type %}
-    <p>{{ 'home.no_election_dex'|trans|raw }}</p>
+    <p>{{ 'home.no_election_dex'|trans }}</p>
   {% else %}
-    <p>{{ 'home.no_dex'|trans|replace({'<a>': '<a href="'~path('app_trainerindex_index')~'">'})|raw }}</p>
+    <p>{{ 'home.no_dex'|trans_html({a: {tag: 'a', attr: {href: path('app_trainerindex_index')}}}) }}</p>
   {% endif %}
 </div>
 {% endmacro %}
