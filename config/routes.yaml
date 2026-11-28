@@ -10,7 +10,6 @@ controllers:
 
 index:
   path: /
-  controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController::redirectAction
+  redirect_to_route: app_home_index
   defaults:
-    route: app_home_index
     permanent: true
