@@ -9,8 +9,7 @@ use App\Twig\LocaleExtension;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Twig\TwigFilter;
-use Twig\TwigFunction;
+use Twig\Extension\AttributeExtension;
 
 /**
  * @internal
@@ -19,37 +18,72 @@ use Twig\TwigFunction;
 final class LocaleExtensionTest extends TestCase
 {
     #[Test]
-    public function getFunctions(): void
+    public function declaresFilters(): void
     {
-        $service = $this->createStub(LocaleService::class);
+        $declared = [];
+        foreach (new AttributeExtension(LocaleExtension::class)->getFilters() as $filter) {
+            $declared[$filter->getName()] = $filter->getCallable();
+        }
 
-        $functions = new LocaleExtension($service)->getFunctions();
-
-        $this->assertCount(1, $functions);
-        $this->assertInstanceOf(TwigFunction::class, $functions[0]);
-        $this->assertSame('enabled_locales', $functions[0]->getName());
-        $this->assertSame([$service, 'locales'], $functions[0]->getCallable());
+        $this->assertSame(
+            [
+                'localized' => [LocaleExtension::class, 'localized'],
+                'names_by_locale' => [LocaleExtension::class, 'namesByLocale'],
+                'localized_list' => [LocaleExtension::class, 'localizedList'],
+            ],
+            $declared,
+        );
     }
 
     #[Test]
-    public function getFilters(): void
+    public function declaresFunctions(): void
     {
-        $service = $this->createStub(LocaleService::class);
+        $declared = [];
+        foreach (new AttributeExtension(LocaleExtension::class)->getFunctions() as $function) {
+            $declared[$function->getName()] = $function->getCallable();
+        }
 
-        $filters = new LocaleExtension($service)->getFilters();
+        $this->assertSame(
+            [
+                'enabled_locales' => [LocaleExtension::class, 'enabledLocales'],
+            ],
+            $declared,
+        );
+    }
 
-        $this->assertCount(3, $filters);
+    #[Test]
+    public function enabledLocalesDelegatesToTheService(): void
+    {
+        $service = $this->createMock(LocaleService::class);
+        $service->expects($this->once())->method('locales')->willReturn(['en', 'fr']);
 
-        $this->assertInstanceOf(TwigFilter::class, $filters[0]);
-        $this->assertSame('localized', $filters[0]->getName());
-        $this->assertSame([$service, 'localize'], $filters[0]->getCallable());
+        $this->assertSame(['en', 'fr'], new LocaleExtension($service)->enabledLocales());
+    }
 
-        $this->assertInstanceOf(TwigFilter::class, $filters[1]);
-        $this->assertSame('names_by_locale', $filters[1]->getName());
-        $this->assertSame([$service, 'ordered'], $filters[1]->getCallable());
+    #[Test]
+    public function localizedDelegatesToTheService(): void
+    {
+        $service = $this->createMock(LocaleService::class);
+        $service->expects($this->once())->method('localize')->with(['en' => 'Eevee'])->willReturn('Eevee');
 
-        $this->assertInstanceOf(TwigFilter::class, $filters[2]);
-        $this->assertSame('localized_list', $filters[2]->getName());
-        $this->assertSame([$service, 'localizeList'], $filters[2]->getCallable());
+        $this->assertSame('Eevee', new LocaleExtension($service)->localized(['en' => 'Eevee']));
+    }
+
+    #[Test]
+    public function namesByLocaleDelegatesToTheService(): void
+    {
+        $service = $this->createMock(LocaleService::class);
+        $service->expects($this->once())->method('ordered')->with(['en' => 'Eevee'])->willReturn(['en' => 'Eevee']);
+
+        $this->assertSame(['en' => 'Eevee'], new LocaleExtension($service)->namesByLocale(['en' => 'Eevee']));
+    }
+
+    #[Test]
+    public function localizedListDelegatesToTheService(): void
+    {
+        $service = $this->createMock(LocaleService::class);
+        $service->expects($this->once())->method('localizeList')->with(['en' => ['a']])->willReturn(['a']);
+
+        $this->assertSame(['a'], new LocaleExtension($service)->localizedList(['en' => ['a']]));
     }
 }

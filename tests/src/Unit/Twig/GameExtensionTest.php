@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Twig\TwigFunction;
+use Twig\Extension\AttributeExtension;
 
 /**
  * @internal
@@ -18,16 +18,19 @@ use Twig\TwigFunction;
 final class GameExtensionTest extends TestCase
 {
     #[Test]
-    public function getFunctions(): void
+    public function declaresFunctions(): void
     {
-        $extension = new GameExtension();
+        $declared = [];
+        foreach (new AttributeExtension(GameExtension::class)->getFunctions() as $function) {
+            $declared[$function->getName()] = $function->getCallable();
+        }
 
-        $functions = $extension->getFunctions();
-
-        $this->assertCount(1, $functions);
-        $this->assertInstanceOf(TwigFunction::class, $functions[0]);
-        $this->assertSame('game_results_grid', $functions[0]->getName());
-        $this->assertSame([$extension, 'getResultsGrid'], $functions[0]->getCallable());
+        $this->assertSame(
+            [
+                'game_results_grid' => [GameExtension::class, 'getResultsGrid'],
+            ],
+            $declared,
+        );
     }
 
     /**

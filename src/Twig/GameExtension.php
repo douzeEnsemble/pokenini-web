@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace App\Twig;
 
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
+use Twig\Attribute\AsTwigFunction;
 
 /**
  * Grid of the answered rounds of a game, to share it.
  */
-final class GameExtension extends AbstractExtension
+final class GameExtension
 {
     private const string CORRECT = '🟩';
     private const string HALF = '🟨';
@@ -22,17 +21,10 @@ final class GameExtension extends AbstractExtension
     /** Beyond, one line of this number of squares, each one summing up a part of the rounds */
     private const int SUMMARY_SIZE = 10;
 
-    #[\Override]
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('game_results_grid', [$this, 'getResultsGrid']),
-        ];
-    }
-
     /**
      * @param list<bool> $results answered rounds results, in the rounds order
      */
+    #[AsTwigFunction('game_results_grid')]
     public function getResultsGrid(array $results): string
     {
         $count = count($results);

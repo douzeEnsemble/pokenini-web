@@ -9,9 +9,8 @@ use App\Twig\AppExtension;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Twig\Extension\AttributeExtension;
 use Twig\Node\Node;
-use Twig\TwigFilter;
-use Twig\TwigFunction;
 
 /**
  * @internal
@@ -20,70 +19,48 @@ use Twig\TwigFunction;
 final class AppExtensionTest extends TestCase
 {
     #[Test]
-    public function getFilters(): void
+    public function declaresFilters(): void
     {
-        $extension = new AppExtension($this->createStub(AppVersionService::class));
+        $declared = [];
+        foreach (new AttributeExtension(AppExtension::class)->getFilters() as $filter) {
+            $declared[$filter->getName()] = $filter->getCallable();
+        }
 
-        $filters = $extension->getFilters();
-
-        $this->assertCount(3, $filters);
-
-        $ksortFilter = $filters[0];
-
-        $this->assertInstanceOf(TwigFilter::class, $ksortFilter);
-        $this->assertSame('ksort', $ksortFilter->getName());
-        $this->assertEquals([], $ksortFilter->getSafe(new Node()));
-
-        /** @var mixed[] $ksortFilterCallable */
-        $ksortFilterCallable = $ksortFilter->getCallable();
-        $this->assertCount(2, $ksortFilterCallable);
-        $this->assertInstanceOf(AppExtension::class, $ksortFilterCallable[0]);
-        $this->assertEquals('ksort', $ksortFilterCallable[1]);
-
-        $sha1Filter = $filters[1];
-
-        $this->assertInstanceOf(TwigFilter::class, $sha1Filter);
-        $this->assertSame('sha1', $sha1Filter->getName());
-        $this->assertEquals([], $sha1Filter->getSafe(new Node()));
-
-        /** @var mixed[] $sha1FilterCallable */
-        $sha1FilterCallable = $sha1Filter->getCallable();
-        $this->assertCount(2, $sha1FilterCallable);
-        $this->assertInstanceOf(AppExtension::class, $sha1FilterCallable[0]);
-        $this->assertEquals('sha1', $sha1FilterCallable[1]);
-
-        $htmlNl2brFilter = $filters[2];
-
-        $this->assertInstanceOf(TwigFilter::class, $htmlNl2brFilter);
-        $this->assertSame('htmlNl2br', $htmlNl2brFilter->getName());
-        $this->assertEquals(['html'], $htmlNl2brFilter->getSafe(new Node()));
-
-        /** @var mixed[] $htmlNl2brCallable */
-        $htmlNl2brCallable = $htmlNl2brFilter->getCallable();
-        $this->assertCount(2, $htmlNl2brCallable);
-        $this->assertInstanceOf(AppExtension::class, $htmlNl2brCallable[0]);
-        $this->assertEquals('htmlNl2br', $htmlNl2brCallable[1]);
+        $this->assertSame(
+            [
+                'ksort' => [AppExtension::class, 'ksort'],
+                'sha1' => [AppExtension::class, 'sha1'],
+                'htmlNl2br' => [AppExtension::class, 'htmlNl2br'],
+            ],
+            $declared,
+        );
     }
 
     #[Test]
-    public function getFunctions(): void
+    public function declaresFunctions(): void
     {
-        $extension = new AppExtension($this->createStub(AppVersionService::class));
+        $declared = [];
+        foreach (new AttributeExtension(AppExtension::class)->getFunctions() as $function) {
+            $declared[$function->getName()] = $function->getCallable();
+        }
 
-        $functions = $extension->getFunctions();
+        $this->assertSame(
+            [
+                'version' => [AppExtension::class, 'getVersion'],
+            ],
+            $declared,
+        );
+    }
 
-        $this->assertCount(1, $functions);
+    #[Test]
+    public function onlyHtmlNl2brIsSafeForHtml(): void
+    {
+        $safe = [];
+        foreach (new AttributeExtension(AppExtension::class)->getFilters() as $filter) {
+            $safe[$filter->getName()] = $filter->getSafe(new Node());
+        }
 
-        $versionFunction = $functions[0];
-
-        $this->assertInstanceOf(TwigFunction::class, $versionFunction);
-        $this->assertSame('version', $versionFunction->getName());
-
-        /** @var mixed[] $versionFunctionCallable */
-        $versionFunctionCallable = $versionFunction->getCallable();
-        $this->assertCount(2, $versionFunctionCallable);
-        $this->assertInstanceOf(AppExtension::class, $versionFunctionCallable[0]);
-        $this->assertEquals('getVersion', $versionFunctionCallable[1]);
+        $this->assertSame(['ksort' => [], 'sha1' => [], 'htmlNl2br' => ['html']], $safe);
     }
 
     #[Test]

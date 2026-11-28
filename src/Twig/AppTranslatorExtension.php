@@ -5,21 +5,13 @@ declare(strict_types=1);
 namespace App\Twig;
 
 use Symfony\Contracts\Translation\TranslatorInterface;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFilter;
+use Twig\Attribute\AsTwigFilter;
 
-final class AppTranslatorExtension extends AbstractExtension
+final class AppTranslatorExtension
 {
     public function __construct(private readonly TranslatorInterface $translator) {}
 
-    #[\Override]
-    public function getFilters(): array
-    {
-        return [
-            new TwigFilter('almost_exactly', [$this, 'almostExactly']),
-        ];
-    }
-
+    #[AsTwigFilter('almost_exactly')]
     public function almostExactly(float $value): string
     {
         $floor = floor($value);
