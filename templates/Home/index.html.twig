@@ -150,7 +150,7 @@
 
   {% if isTrainer %}
   <p class="col-12 mt-4 text-center text-body-secondary hub-choose-home">
-    {{ 'hub.choose_home'|trans|replace({'<a>': '<a href="'~path('app_trainerhomepage_index')~'">'})|raw }}
+    {{ 'hub.choose_home'|trans_html({a: {tag: 'a', attr: {href: path('app_trainerhomepage_index')}}}) }}
   </p>
   {% endif %}
 
