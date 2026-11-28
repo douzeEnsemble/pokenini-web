@@ -9,7 +9,7 @@ use App\Twig\DexCategoryExtension;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
-use Twig\TwigFilter;
+use Twig\Extension\AttributeExtension;
 
 /**
  * @internal
@@ -18,15 +18,28 @@ use Twig\TwigFilter;
 final class DexCategoryExtensionTest extends TestCase
 {
     #[Test]
-    public function getFilters(): void
+    public function declaresFilters(): void
     {
-        $service = $this->createStub(DexCategoryGroupService::class);
+        $declared = [];
+        foreach (new AttributeExtension(DexCategoryExtension::class)->getFilters() as $filter) {
+            $declared[$filter->getName()] = $filter->getCallable();
+        }
 
-        $filters = new DexCategoryExtension($service)->getFilters();
+        $this->assertSame(
+            [
+                'dex_category_groups' => [DexCategoryExtension::class, 'group'],
+            ],
+            $declared,
+        );
+    }
 
-        $this->assertCount(1, $filters);
-        $this->assertInstanceOf(TwigFilter::class, $filters[0]);
-        $this->assertSame('dex_category_groups', $filters[0]->getName());
-        $this->assertSame([$service, 'group'], $filters[0]->getCallable());
+    #[Test]
+    public function groupDelegatesToTheService(): void
+    {
+        $groups = [['category' => null, 'items' => []]];
+        $service = $this->createMock(DexCategoryGroupService::class);
+        $service->expects($this->once())->method('group')->with([])->willReturn($groups);
+
+        $this->assertSame($groups, new DexCategoryExtension($service)->group([]));
     }
 }

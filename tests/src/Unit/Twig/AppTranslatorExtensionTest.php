@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use Twig\TwigFilter;
+use Twig\Extension\AttributeExtension;
 
 /**
  * @internal
@@ -19,25 +19,19 @@ use Twig\TwigFilter;
 final class AppTranslatorExtensionTest extends TestCase
 {
     #[Test]
-    public function getFilters(): void
+    public function declaresFilters(): void
     {
-        $translator = $this->createStub(TranslatorInterface::class);
-        $extension = new AppTranslatorExtension($translator);
+        $declared = [];
+        foreach (new AttributeExtension(AppTranslatorExtension::class)->getFilters() as $filter) {
+            $declared[$filter->getName()] = $filter->getCallable();
+        }
 
-        $filters = $extension->getFilters();
-
-        $this->assertCount(1, $filters);
-
-        $almostExactlyFilter = $filters[0];
-
-        $this->assertInstanceOf(TwigFilter::class, $almostExactlyFilter);
-        $this->assertSame('almost_exactly', $almostExactlyFilter->getName());
-
-        /** @var mixed[] $almostExactlyFilterCallable */
-        $almostExactlyFilterCallable = $almostExactlyFilter->getCallable();
-        $this->assertCount(2, $almostExactlyFilterCallable);
-        $this->assertInstanceOf(AppTranslatorExtension::class, $almostExactlyFilterCallable[0]);
-        $this->assertEquals('almostExactly', $almostExactlyFilterCallable[1]);
+        $this->assertSame(
+            [
+                'almost_exactly' => [AppTranslatorExtension::class, 'almostExactly'],
+            ],
+            $declared,
+        );
     }
 
     /**

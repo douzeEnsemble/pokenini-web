@@ -217,6 +217,7 @@ parameters:
       - SymfonySerializer
       - SymfonyValidator
     AppTwig:
+      - AppResponseObject
       - AppService
       - AppUtils
       - SymfonyContractsTranslation
