@@ -98,9 +98,9 @@ final class OuterRoomTest extends WebTestCase
         $this->assertStringContainsString('mailto:', $crawler->filter('a.btn')->attr('href') ?? '');
         $this->assertStringContainsString('121212', $crawler->filter('a.btn')->attr('href') ?? '');
 
-        $this->assertStringContainsString(
-            '/connect/logout',
-            $crawler->filter('#main-container a')->last()->attr('href') ?? ''
-        );
+        $form = $crawler->filter('#main-container form[method="post"]');
+        $this->assertStringContainsString('/connect/logout', $form->attr('action') ?? '');
+        $this->assertCountFilter($crawler, 1, '#main-container form input[name="_csrf_token"]');
+        $this->assertCountFilter($crawler, 1, '#main-container form button[type="submit"]');
     }
 }

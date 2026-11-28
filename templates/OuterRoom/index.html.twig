@@ -22,9 +22,7 @@
         {{ 'outer_room.mail.link'|trans }}
       </a>
       <p class="text-body-secondary mt-5">{{ 'outer_room.cancel'|trans|htmlNl2br }}</p>
-      <a href="{{ path('app_connect_logout') }}">
-        {{ 'logout'|trans }}
-      </a>
+      {{ logout_button('logout'|trans, attr={class: 'btn btn-link p-0 align-baseline'}) }}
     </div>
   </div>
 {% endblock container %}
