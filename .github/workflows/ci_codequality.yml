@@ -126,3 +126,14 @@ jobs:
       - name: W3C Validator / Run
         run: |
           tools/w3c-validate/w3c_validate.sh
+
+  lint-yaml:
+    name: YAML et schéma (lint:yaml)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Composer install
+        uses: ./.github/actions/local-composer
+      - name: Run
+        run: php bin/console lint:yaml config --check-schema

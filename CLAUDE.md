@@ -42,7 +42,7 @@ Save HTML output for debugging: `file_put_contents('tests/last.html', $client->g
 
 ```bash
 make quality        # infra-quality + code-quality
-make code-quality   # editorconfig + jsonlint + phpcsfixer + phpmd + psalm + phpstan + deptrac + w3c
+make code-quality   # editorconfig + jsonlint + phpcsfixer + phpmd + psalm + phpstan + deptrac + lint:yaml + w3c
 make phpcsfixer-fix # auto-fix code style
 make security       # composer audit + local-php-security-checker
 ```
