@@ -15,6 +15,7 @@ security:
       provider: users
       logout:
         path: app_connect_logout
+        enable_csrf: true
       entry_point: App\Security\AuthenticationEntryPoint
       custom_authenticators:
         - App\Security\DiscordAuthenticator

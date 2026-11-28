@@ -11,7 +11,7 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/connect')]
 final class ConnectController extends AbstractController
 {
-    #[Route('/logout', methods: ['GET'])]
+    #[Route('/logout', methods: ['POST'])]
     public function logout(): void
     {
         throw new \LogicException('Don\'t forget to activate logout in security.yaml');

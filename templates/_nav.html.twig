@@ -240,13 +240,11 @@
                 {% endif %}
                 {% if app.user %}
                 <li class="nav-item logout-link ms-xl-auto">
-                    <a
-                        class="nav-link"
-                        href="{{ path('app_connect_logout') }}"
-                    >
+                    {% set logoutLabel %}
                         <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
                         <span>{{ 'logout'|trans }}</span>
-                    </a>
+                    {% endset %}
+                    {{ logout_button(logoutLabel, attr={class: 'nav-link w-100'}) }}
                 </li>
                 {% endif %}
             </ul>

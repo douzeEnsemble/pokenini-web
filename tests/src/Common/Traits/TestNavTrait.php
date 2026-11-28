@@ -68,10 +68,10 @@ trait TestNavTrait
     public function assertLogoutNavBar(Crawler $crawler): void
     {
         $this->assertCountFilter($crawler, 1, '.navbar-nav .logout-link');
-        $this->assertStringContainsString(
-            '/connect/logout',
-            $crawler->filter('.navbar-nav .logout-link a')->attr('href') ?? ''
-        );
+        $form = $crawler->filter('.navbar-nav .logout-link form[method="post"]');
+        $this->assertStringContainsString('/connect/logout', $form->attr('action') ?? '');
+        $this->assertCount(1, $form->filter('input[type="hidden"][name="_csrf_token"]'));
+        $this->assertCount(1, $form->filter('button[type="submit"].nav-link'));
     }
 
     public function assertCountFilter(
