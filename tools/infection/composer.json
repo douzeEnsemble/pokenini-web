@@ -15,7 +15,7 @@
         "ext-xml": "*",
         "ext-xmlwriter": "*",
         "ext-zip": "*",
-        "infection/infection": "^0.35.12"
+        "infection/infection": "^0.35.14"
     },
     "config": {
         "allow-plugins": {
