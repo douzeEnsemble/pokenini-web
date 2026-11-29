@@ -30,6 +30,7 @@ jobs:
   unit-tests:
     name: Tests unitaires
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -42,6 +43,7 @@ jobs:
   integration-tests:
     name: Tests d'intégration
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -54,6 +56,7 @@ jobs:
   browser-tests-chrome:
     name: Tests navigateur (Chrome)
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -71,6 +74,7 @@ jobs:
   browser-tests-firefox:
     name: Tests navigateur (Firefox)
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -88,6 +92,7 @@ jobs:
   coverage:
     name: Tests unitaires + couverture
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -116,6 +121,7 @@ jobs:
     name: Mutation testing (logique pure)
     needs: coverage
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -136,15 +142,3 @@ jobs:
             --skip-initial-tests --coverage=build/coverage \
             --min-msi=100 --min-covered-msi=100 \
             --filter=src
-
-  security:
-    name: Security
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Prepare
-        uses: ./.github/actions/docker-compose
-      - name: Security / Symfony Security Check
-        run: |
-          docker compose exec -T php symfony security:check

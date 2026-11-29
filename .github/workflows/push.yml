@@ -14,6 +14,7 @@ env:
 jobs:
   build-and-push-image-arm:
     runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
     env:
       ARCH: arm64
     permissions:
@@ -73,6 +74,7 @@ jobs:
 
   build-and-push-image-amd:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     env:
       ARCH: amd64
     permissions:
@@ -132,6 +134,7 @@ jobs:
 
   create-manifest:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     needs: [build-and-push-image-arm, build-and-push-image-amd]
     steps:
       - name: Extract metadata (tags, labels) for Docker
@@ -164,6 +167,7 @@ jobs:
   update-pi-projects:
     name: Bump the version in pi-projects
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     needs: [create-manifest]
     concurrency:
       group: pi-projects-bump

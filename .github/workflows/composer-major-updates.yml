@@ -21,6 +21,7 @@ jobs:
   composer-major-updates:
     name: Major updates (${{ matrix.name }})
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
