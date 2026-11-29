@@ -34,11 +34,6 @@ services:
     environment:
       - PHP_CS_FIXER_IGNORE_ENV=1
     tty: true
-    depends_on:
-      chrome:
-        condition: service_healthy
-      firefox:
-        condition: service_healthy
 
   redis:
     image: redis:8.12.0-alpine3.23
