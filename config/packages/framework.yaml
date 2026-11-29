@@ -19,6 +19,9 @@ framework:
         gc_maxlifetime: "%env(SESSION_TTL)%"
         # Only the values passed to set() are saved: changing an object read from the session does not change it
         isolate_attributes: true
+        # A request that changes nothing does not write the session back (Redis does not lock it): the images
+        # of a game round, still loading when the player answers, would erase the answer stored meanwhile
+        metadata_update_threshold: 120
 
     # Each release changes the CSS and JS URLs, so browsers do not keep the previous files
     assets:
