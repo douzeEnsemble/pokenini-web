@@ -9,8 +9,11 @@ use App\Twig\AppExtension;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Twig\Environment;
 use Twig\Extension\AttributeExtension;
+use Twig\Loader\ArrayLoader;
 use Twig\Node\Node;
+use Twig\RuntimeLoader\FactoryRuntimeLoader;
 
 /**
  * @internal
@@ -99,6 +102,21 @@ final class AppExtensionTest extends TestCase
         $extension = new AppExtension($this->createStub(AppVersionService::class));
 
         $this->assertSame("a<br>\nb", $extension->htmlNl2br("a\nb"));
+    }
+
+    #[Test]
+    public function htmlNl2brEscapesItsInput(): void
+    {
+        $twig = new Environment(new ArrayLoader(['index' => '{{ value|htmlNl2br }}']));
+        $twig->addExtension(new AttributeExtension(AppExtension::class));
+        $twig->addRuntimeLoader(new FactoryRuntimeLoader([
+            AppExtension::class => fn (): AppExtension => new AppExtension($this->createStub(AppVersionService::class)),
+        ]));
+
+        $this->assertSame(
+            "&lt;img src=x onerror=&quot;alert(1)&quot;&gt;<br>\nb &amp; c",
+            $twig->render('index', ['value' => "<img src=x onerror=\"alert(1)\">\nb & c"]),
+        );
     }
 
     #[Test]
