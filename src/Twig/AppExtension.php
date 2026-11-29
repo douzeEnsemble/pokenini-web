@@ -32,7 +32,7 @@ final class AppExtension
         return PrivacyHasher::hash($value);
     }
 
-    #[AsTwigFilter('htmlNl2br', isSafe: ['html'])]
+    #[AsTwigFilter('htmlNl2br', preEscape: 'html', isSafe: ['html'])]
     public function htmlNl2br(string $value): string
     {
         return nl2br($value, false);
