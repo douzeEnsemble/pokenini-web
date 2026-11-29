@@ -1,6 +1,11 @@
 name: Docker Compose Pull Up And Check
 description: Use to docker compose pull and up then checks if services are correctly running
 author: Renaud Douze
+inputs:
+  browser:
+    description: "Selenium browser to start (chrome or firefox), none by default"
+    required: false
+    default: ""
 runs:
   using: "composite"
   steps:
@@ -14,12 +19,19 @@ runs:
         echo "APP_UID=$(id -u)" >> "$GITHUB_ENV"
         echo "APP_GID=$(id -g)" >> "$GITHUB_ENV"
 
+    # The Selenium images weigh several GB and are only needed by the browser tests
+    - name: List the services to start
+      shell: bash
+      env:
+        BROWSER: ${{ inputs.browser }}
+      run: echo "SERVICES=$({ docker compose config --services | grep -vE '^(chrome|firefox)$'; echo "$BROWSER"; } | xargs)" >> "$GITHUB_ENV"
+
     - name: Restore Docker images archive cache
       id: docker-images-cache
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: /tmp/docker-images-cache/images.tar
-        key: docker-images-${{ runner.os }}-${{ hashFiles('.docker/php/Dockerfile', '.docker/php/conf.d/**', '.docker/moco/Dockerfile', 'docker-compose.yaml') }}-${{ env.APP_UID }}-${{ env.APP_GID }}
+        key: docker-images-${{ runner.os }}-${{ hashFiles('.github/actions/docker-compose/action.yml', '.docker/php/Dockerfile', '.docker/php/conf.d/**', '.docker/moco/Dockerfile', 'docker-compose.yaml') }}-${{ env.APP_UID }}-${{ env.APP_GID }}
 
     - name: Load cached Docker images
       if: steps.docker-images-cache.outputs.cache-hit == 'true'
@@ -48,18 +60,18 @@ runs:
     - name: Pull images
       if: steps.docker-images-cache.outputs.cache-hit != 'true'
       shell: bash
-      run: docker compose pull --ignore-pull-failures || true
+      run: docker compose pull --ignore-pull-failures $SERVICES || true
 
     - name: Start services
       shell: bash
-      run: docker compose --verbose up --wait
+      run: docker compose --verbose up --wait $SERVICES
 
     - name: Save Docker images archive cache
       if: steps.docker-images-cache.outputs.cache-hit != 'true'
       shell: bash
       run: |
         mkdir -p /tmp/docker-images-cache
-        docker save $(docker compose config --images php moco.back moco.matomo.gbl | grep -v '^selenium/') -o /tmp/docker-images-cache/images.tar || true
+        docker save $(docker compose config --images | grep -v '^selenium/' | sort -u) -o /tmp/docker-images-cache/images.tar || true
 
     - name: Save Docker images archive cache (upload)
       if: steps.docker-images-cache.outputs.cache-hit != 'true'
