@@ -1,6 +1,11 @@
 name: PHP prepare
 description: Prepare the PHP env
 author: Renaud Douze
+inputs:
+  tools:
+    description: "Tools installed by setup-php"
+    required: false
+    default: none
 runs:
   using: "composite"
   steps:
@@ -13,5 +18,5 @@ runs:
       with:
         php-version: "8.6"
         extensions: apcu, ctype, dom, iconv, intl, json, libxml, mbstring, simplexml, tokenizer, xml, xmlwriter, zip
-        tools: none
+        tools: ${{ inputs.tools }}
         coverage: none
