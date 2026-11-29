@@ -69,6 +69,9 @@ COPY --link .docker/php/conf.d/app.dev.ini $PHP_INI_DIR/conf.d/20-app.dev.ini
 
 # No pecl on PHP 8.6 images: build xdebug from its first release supporting 8.6.
 ARG XDEBUG_REF=3.6.0alpha1
+# PCOV measures the coverage, much faster than Xdebug, which stays for debugging.
+# Pinned commit: the last release (1.0.12) does not build on PHP 8.6.
+ARG PCOV_REF=3795c08561d69ca7f55f693492de59a65a6a182d
 # hadolint ignore=DL3003,DL3018,SC2086
 RUN apk add --no-cache --virtual .build-deps $PHPIZE_DEPS linux-headers git \
 	&& git clone -q https://github.com/xdebug/xdebug.git /tmp/xdebug \
@@ -76,6 +79,11 @@ RUN apk add --no-cache --virtual .build-deps $PHPIZE_DEPS linux-headers git \
 	&& (cd /tmp/xdebug && phpize && ./configure --enable-xdebug && make -j"$(nproc)" && make install) \
 	&& docker-php-ext-enable xdebug \
 	&& rm -rf /tmp/xdebug \
+	&& git clone -q https://github.com/krakjoe/pcov.git /tmp/pcov \
+	&& git -C /tmp/pcov checkout -q "$PCOV_REF" \
+	&& (cd /tmp/pcov && phpize && ./configure --enable-pcov && make -j"$(nproc)" && make install) \
+	&& docker-php-ext-enable pcov \
+	&& rm -rf /tmp/pcov \
 	&& apk del .build-deps
 
 COPY --link \
