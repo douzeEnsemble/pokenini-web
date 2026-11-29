@@ -403,13 +403,13 @@ clear-build: ## Clear build directory
 	@rm -Rf build/coverage*
 
 .PHONY: coverage-generate
-coverage-generate: ## Generate PHPUnit coverage data (Xdebug)
+coverage-generate: ## Generate PHPUnit coverage data (PCOV)
 coverage-generate: build/coverage/coverage-xml
 
 build/coverage/coverage-xml: ## Generate coverage report
 	$(DOCKER_COMP) exec \
-		-e XDEBUG_MODE=coverage -T php \
-		php vendor/bin/phpunit \
+		-e XDEBUG_MODE=off -T php \
+		php -d pcov.enabled=1 vendor/bin/phpunit \
 			--exclude-testsuite="Browser Test Suite" \
 			--coverage-clover=build/coverage/coverage.xml \
 			--coverage-xml=build/coverage/coverage-xml \
@@ -428,8 +428,8 @@ coverage: clear-build build/coverage/coverage-xml coverage-check
 .PHONY: coverage-html
 coverage-html: ## Execute PHPUnit Coverage in HTML
 	$(DOCKER_COMP) exec \
-		-e XDEBUG_MODE=coverage -T php \
-		php vendor/bin/phpunit \
+		-e XDEBUG_MODE=off -T php \
+		php -d pcov.enabled=1 vendor/bin/phpunit \
 			--exclude-testsuite="Browser Test Suite" \
 			--coverage-html=build/coverage/coverage-html
 
