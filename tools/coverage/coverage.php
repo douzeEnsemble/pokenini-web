@@ -34,7 +34,6 @@ foreach ($metrics as $metric) {
 }
 
 $coverage = round($checkedElements / $totalElements, 3) * 100;
-echo "::set-output name=coverage_percent::{$coverage}".PHP_EOL;
 
 if ($coverage < $percentage) {
     echo "::error::Code Coverage is {$coverage}%, which is below the accepted {$percentage}%.".PHP_EOL;
