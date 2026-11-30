@@ -41,6 +41,11 @@ jobs:
       - name: Prepare PHP
         uses: ./.github/actions/local-php
 
+      # `composer outdated` only reports on installed packages.
+      - name: Install dependencies
+        working-directory: ${{ matrix.dir }}
+        run: composer install --prefer-dist --no-progress --no-interaction --no-scripts
+
       - name: Raise constraints to the latest major versions
         id: raise
         working-directory: ${{ matrix.dir }}
