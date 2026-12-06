@@ -44,6 +44,6 @@ final class UserTokenService implements UserTokenServiceInterface
             return false;
         }
 
-        return $loggedUserId === $identifier;
+        return hash_equals($loggedUserId, $identifier);
     }
 }
