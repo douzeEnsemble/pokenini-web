@@ -2,6 +2,6 @@
     "type": "tools",
     "require": {
         "php": ">=8.6.0",
-        "seld/jsonlint": "^1.12.2"
+        "seld/jsonlint": "^1.12.3"
     }
 }
