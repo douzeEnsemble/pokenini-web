@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a5dd2a47be231f15d7e16407ac5b084a",
+    "content-hash": "f333bf5c7b4b32083d6aae1319cff14c",
     "packages": [
         {
             "name": "amphp/amp",
@@ -913,16 +913,16 @@
         },
         {
             "name": "composer/semver",
-            "version": "3.6.0",
+            "version": "3.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/composer/semver.git",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf"
+                "reference": "043e838aba4411bd027634927a363aede5cf6c0e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/composer/semver/zipball/d92543b7ede9c4ec6b59853cefb061e39866d2cf",
-                "reference": "d92543b7ede9c4ec6b59853cefb061e39866d2cf",
+                "url": "https://api.github.com/repos/composer/semver/zipball/043e838aba4411bd027634927a363aede5cf6c0e",
+                "reference": "043e838aba4411bd027634927a363aede5cf6c0e",
                 "shasum": ""
             },
             "require": {
@@ -974,7 +974,7 @@
             "support": {
                 "irc": "ircs://irc.libera.chat:6697/composer",
                 "issues": "https://github.com/composer/semver/issues",
-                "source": "https://github.com/composer/semver/tree/3.6.0"
+                "source": "https://github.com/composer/semver/tree/3.6.1"
             },
             "funding": [
                 {
@@ -986,8 +986,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-29T09:13:34+00:00",
-            "published-time": "2026-10-29T09:14:11+00:00"
+            "time": "2026-12-14T15:35:00+00:00",
+            "published-time": "2026-12-14T15:37:02+00:00"
         },
         {
             "name": "composer/xdebug-handler",
@@ -3756,16 +3756,16 @@
         },
         {
             "name": "vimeo/psalm",
-            "version": "7.37.0",
+            "version": "7.39.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vimeo/psalm.git",
-                "reference": "20400b2bfdfab20a164faa9c6d1a513786d530b9"
+                "reference": "81e867be53721eb12530d1e42155c5a5263e07a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vimeo/psalm/zipball/20400b2bfdfab20a164faa9c6d1a513786d530b9",
-                "reference": "20400b2bfdfab20a164faa9c6d1a513786d530b9",
+                "url": "https://api.github.com/repos/vimeo/psalm/zipball/81e867be53721eb12530d1e42155c5a5263e07a6",
+                "reference": "81e867be53721eb12530d1e42155c5a5263e07a6",
                 "shasum": ""
             },
             "require": {
@@ -3888,8 +3888,8 @@
                 "issues": "https://github.com/vimeo/psalm/issues",
                 "source": "https://github.com/vimeo/psalm"
             },
-            "time": "2026-12-11T22:43:42+00:00",
-            "published-time": "2026-12-12T00:51:46+00:00"
+            "time": "2026-12-13T22:37:19+00:00",
+            "published-time": "2026-12-14T00:55:59+00:00"
         },
         {
             "name": "webmozart/assert",
