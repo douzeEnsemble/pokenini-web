@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "98820f9006b2fd9e9e822170ba256c9d",
+    "content-hash": "1e07b8a92175f467b8084b73e713bc1d",
     "packages": [
         {
             "name": "amphp/amp",
@@ -1984,16 +1984,16 @@
         },
         {
             "name": "psalm/plugin-laravel",
-            "version": "v4.24.3",
+            "version": "v4.25.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/psalm-plugin-laravel.git",
-                "reference": "5c167043c0c17e4053d2130480190bc71a340704"
+                "reference": "8f376d2a5400a50736f6bcf792dd6187949da71a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/psalm-plugin-laravel/zipball/5c167043c0c17e4053d2130480190bc71a340704",
-                "reference": "5c167043c0c17e4053d2130480190bc71a340704",
+                "url": "https://api.github.com/repos/psalm/psalm-plugin-laravel/zipball/8f376d2a5400a50736f6bcf792dd6187949da71a",
+                "reference": "8f376d2a5400a50736f6bcf792dd6187949da71a",
                 "shasum": ""
             },
             "require": {
@@ -2005,7 +2005,7 @@
                 "psalm/psalm-plugin-api": "^0.4.5 || ^0.5",
                 "sebastian/diff": "^4.0 || ^5.0 || ^6.0 || ^7.0 || ^8.0 || ^9.0",
                 "symfony/console": "^6.4 || ^7.0 || ^8.0",
-                "vimeo/psalm": "^7.32.0@stable"
+                "vimeo/psalm": "^7.42.0@stable"
             },
             "conflict": {
                 "laravel/framework": "<12.27 || 13.0.0 || >=13.1 <13.20",
@@ -2072,8 +2072,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-10T16:21:02+00:00",
-            "published-time": "2026-12-10T17:19:15+00:00"
+            "time": "2026-12-17T00:35:07+00:00",
+            "published-time": "2026-12-17T01:10:53+00:00"
         },
         {
             "name": "psalm/plugin-mockery",
@@ -2682,16 +2682,16 @@
         },
         {
             "name": "spatie/array-to-xml",
-            "version": "3.4.9",
+            "version": "3.4.10",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/array-to-xml.git",
-                "reference": "d1620975c661cc493f9c7509df9bc8fe8c25d0e3"
+                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/d1620975c661cc493f9c7509df9bc8fe8c25d0e3",
-                "reference": "d1620975c661cc493f9c7509df9bc8fe8c25d0e3",
+                "url": "https://api.github.com/repos/spatie/array-to-xml/zipball/7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
+                "reference": "7c65e288dca42a37ee70a3a8e35fd6fa7da98a94",
                 "shasum": ""
             },
             "require": {
@@ -2734,7 +2734,7 @@
                 "xml"
             ],
             "support": {
-                "source": "https://github.com/spatie/array-to-xml/tree/3.4.9"
+                "source": "https://github.com/spatie/array-to-xml/tree/3.4.10"
             },
             "funding": [
                 {
@@ -2746,8 +2746,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-16T10:49:45+00:00",
-            "published-time": "2026-12-16T10:51:37+00:00"
+            "time": "2026-12-17T09:39:01+00:00",
+            "published-time": "2026-12-17T09:43:20+00:00"
         },
         {
             "name": "symfony/console",
@@ -3757,16 +3757,16 @@
         },
         {
             "name": "vimeo/psalm",
-            "version": "7.42.0",
+            "version": "7.43",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vimeo/psalm.git",
-                "reference": "deecc8e86e48a33d1e9f6ac199041085344def1d"
+                "reference": "60a235144a7beb357e7d819394f9a88128448bdd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vimeo/psalm/zipball/deecc8e86e48a33d1e9f6ac199041085344def1d",
-                "reference": "deecc8e86e48a33d1e9f6ac199041085344def1d",
+                "url": "https://api.github.com/repos/vimeo/psalm/zipball/60a235144a7beb357e7d819394f9a88128448bdd",
+                "reference": "60a235144a7beb357e7d819394f9a88128448bdd",
                 "shasum": ""
             },
             "require": {
@@ -3889,8 +3889,8 @@
                 "issues": "https://github.com/vimeo/psalm/issues",
                 "source": "https://github.com/vimeo/psalm"
             },
-            "time": "2026-12-16T10:36:24+00:00",
-            "published-time": "2026-12-16T10:36:55+00:00"
+            "time": "2026-12-17T00:16:11+00:00",
+            "published-time": "2026-12-17T01:12:42+00:00"
         },
         {
             "name": "webmozart/assert",
