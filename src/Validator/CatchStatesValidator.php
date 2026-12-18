@@ -34,7 +34,7 @@ final class CatchStatesValidator extends ConstraintValidator
             throw new UnexpectedValueException($value, 'string');
         }
 
-        if (!in_array($value, $this->getCatchStateSlugs())) {
+        if (!in_array($value, $this->getCatchStateSlugs(), true)) {
             $this->context->buildViolation($constraint->message)
                 ->setParameter('{{ string }}', $value)
                 ->addViolation()
