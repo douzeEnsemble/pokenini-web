@@ -58,15 +58,15 @@ abstract class AbstractAuthenticator extends OAuth2Authenticator
 
         $roles = $userInfo->getRoles();
 
-        if (in_array('ROLE_TRAINER', $roles)) {
+        if (in_array('ROLE_TRAINER', $roles, true)) {
             $user->addTrainerRole();
         }
 
-        if (in_array('ROLE_COLLECTOR', $roles)) {
+        if (in_array('ROLE_COLLECTOR', $roles, true)) {
             $user->addCollectorRole();
         }
 
-        if (in_array('ROLE_ADMIN', $roles)) {
+        if (in_array('ROLE_ADMIN', $roles, true)) {
             $user->addAdminRole();
         }
 
