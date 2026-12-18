@@ -161,7 +161,7 @@ final class AdminCalculateDataTest extends WebTestCase
             ".admin-item-{$item} .admin-item-{$type}"
         );
 
-        $oppositeType = ('current' == $type) ? 'last' : 'current';
+        $oppositeType = ('current' === $type) ? 'last' : 'current';
 
         $this->assertCountFilter(
             $crawler,

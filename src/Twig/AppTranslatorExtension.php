@@ -19,7 +19,7 @@ final class AppTranslatorExtension
 
         $average = ($floor + $ceil) / 2.0;
 
-        if ($value == $floor) {
+        if ($value === $floor) {
             return $this->translator->trans('number.exactly', ['number' => $floor]);
         }
         if ($value < $floor + 0.25) {

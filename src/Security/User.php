@@ -85,17 +85,17 @@ final class User implements UserInterface
 
     public function isATrainer(): bool
     {
-        return in_array('ROLE_TRAINER', $this->getRoles());
+        return in_array('ROLE_TRAINER', $this->getRoles(), true);
     }
 
     public function isACollector(): bool
     {
-        return in_array('ROLE_COLLECTOR', $this->getRoles());
+        return in_array('ROLE_COLLECTOR', $this->getRoles(), true);
     }
 
     public function isAnAdmin(): bool
     {
-        return in_array('ROLE_ADMIN', $this->getRoles());
+        return in_array('ROLE_ADMIN', $this->getRoles(), true);
     }
 
     public function getProfile(): string

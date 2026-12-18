@@ -68,7 +68,7 @@ final class DexFilters
 
     public static function normalizer(string $data): DexFilterValue
     {
-        $newData = ('' == $data) ? null : (bool) $data;
+        $newData = ('' === $data) ? null : (bool) $data;
 
         return new DexFilterValue($newData);
     }
