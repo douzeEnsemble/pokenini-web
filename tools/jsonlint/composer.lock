@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8057b62d1986a6273a56dd736e3a16dc",
+    "content-hash": "29192811d4f1184ebe4e2b91dcf9c05c",
     "packages": [
         {
             "name": "seld/jsonlint",
@@ -75,7 +75,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.6.0"
+        "php": ">=8.6.1"
     },
     "platform-dev": {},
     "plugin-api-version": "2.11.0"

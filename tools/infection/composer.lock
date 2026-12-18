@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2e71a183ff67615158d92346595f898a",
+    "content-hash": "080d7ff0586e037cef2f4056ebac9e45",
     "packages": [
         {
             "name": "colinodell/json5",
@@ -2749,7 +2749,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.6.0",
+        "php": ">=8.6.1",
         "ext-apcu": "*",
         "ext-ctype": "*",
         "ext-dom": "*",
