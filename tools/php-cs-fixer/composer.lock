@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "993a02d1023105f0468b613bfa41268e",
+    "content-hash": "a731aad56e06e2790683295b2d102816",
     "packages": [
         {
             "name": "clue/ndjson-react",
@@ -2894,7 +2894,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.6.0",
+        "php": ">=8.6.1",
         "ext-apcu": "*",
         "ext-ctype": "*",
         "ext-dom": "*",
