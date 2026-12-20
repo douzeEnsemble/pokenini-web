@@ -8338,6 +8338,28 @@
                             "enabled": false
                         }
                     },
+                    "clock": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/types/object_null",
+                                "properties": {
+                                    "enabled": {
+                                        "$ref": "#/$defs/types/boolean",
+                                        "default": false
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            {
+                                "type": [
+                                    "boolean"
+                                ]
+                            }
+                        ],
+                        "default": {
+                            "enabled": false
+                        }
+                    },
                     "html": {
                         "anyOf": [
                             {
@@ -8571,11 +8593,9 @@
                                             }
                                         ],
                                         "default": [
-                                            [
-                                                "-",
-                                                "*",
-                                                "+"
-                                            ]
+                                            "-",
+                                            "*",
+                                            "+"
                                         ]
                                     }
                                 },
