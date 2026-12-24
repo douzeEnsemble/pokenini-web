@@ -129,5 +129,9 @@ final class TrackerTest extends WebTestCase
             "tarteaucitron.user.matomoHost = 'http://moco.matomo.gbl/';",
             $crawler->outerHtml()
         );
+        $this->assertStringContainsString(
+            "tarteaucitron.user.matomoCustomJSPath = 'http://moco.matomo.gbl/matomo.js';",
+            $crawler->outerHtml()
+        );
     }
 }
